@@ -132,11 +132,10 @@ drawSols();
 
 /* ---------- PROCESO ---------- */
 const steps = [
-  ['Relevamiento', 'Semana 1', 'Recorremos las tareas repetidas de tu equipo y cuánto tiempo llevan.'],
-  ['Elegimos una', 'Semana 1', 'Priorizamos la que más ahorro genera, con el cálculo a la vista.'],
-  ['Prototipo', 'Semana 2', 'Una primera versión para que tu equipo la pruebe y opine.'],
-  ['Piloto', '2 a 4 semanas', 'Uso real en el día a día, con ajustes sobre la marcha.'],
-  ['Medición', 'Al cierre', 'Comparamos contra el punto de partida y decidimos el próximo paso.']
+  ['Entrevista', 'Primer encuentro', 'Charlamos para conocer tu proceso, quiénes participan y dónde se pierde tiempo.'],
+  ['Información', 'Antes de empezar', 'Me compartís la información que hace falta: logos, documentos, planillas y ejemplos reales.'],
+  ['Microapp de prueba', 'En pocos días', 'Recibís la microapp funcionando para probarla con tu equipo.'],
+  ['Ajustes y módulos', 'Después', 'Hacemos las modificaciones que surjan y sumamos módulos nuevos cuando los necesites.']
 ];
 $('steps').innerHTML = steps.map(([t, w, d]) => `<li><span class="when">${w}</span><h3>${t}</h3><p>${d}</p></li>`).join('');
 
@@ -166,7 +165,7 @@ $('trust').innerHTML = trust.map(([i, t, d]) => `<div class="tile">${ico(i)}<h3>
 const faq = [
   ['¿Las apps se pueden adaptar a mi empresa?', 'Sí. Cada app que ves acá es un punto de partida: se adecua a los requerimientos de cada cliente, con su logo, sus colores, sus campos, sus pasos de trabajo y las herramientas que ya usa.'],
   ['¿Microapp o plataforma?', 'Depende de lo que necesites. Una microapp resuelve una tarea puntual. Si hay varias tareas relacionadas, como inscribir, validar, comunicar y medir, se arman como módulos de una misma plataforma que comparte los datos.'],
-  ['¿Cuánto tarda en estar funcionando?', 'Arrancamos con un relevamiento corto y un piloto de 2 a 4 semanas, con la microapp en uso real.'],
+  ['¿Cuánto tarda en estar funcionando?', 'Pocos días. Después de una entrevista para conocer tu proceso y con la información que hace falta, recibís la microapp de prueba. Un sistema a medida tradicional puede llevar meses o incluso años.'],
   ['¿Cuánto cuesta?', 'Depende de la tarea. Se presupuesta después del relevamiento, con el ahorro estimado al lado para que puedas comparar.'],
   ['¿Tengo que cambiar los sistemas que uso?', 'No. Las microapps se conectan con lo que ya tenés, como planillas, mail, formularios o WhatsApp, y cubren lo que hoy se hace a mano.'],
   ['¿Mi equipo necesita saber de tecnología?', 'No. Cada microapp se diseña con las personas que la van a usar, para que sea simple desde el primer día.'],

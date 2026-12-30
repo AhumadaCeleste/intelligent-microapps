@@ -301,3 +301,14 @@ a.vsonido{bottom:16px}
 .wa-float svg{width:28px;height:28px}
 .wa-float:hover{filter:brightness(1.06)}
 @media(max-width:600px){.wa-float span{display:none}.wa-float{padding:0;width:56px;justify-content:center}}
+/* ---------- comparación y pasos ---------- */
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:36px}
+.vsbox{border-radius:var(--r);padding:22px;border:1px solid var(--line);background:var(--card)}
+.vsbox b{display:block;font-size:17px;margin-bottom:6px}
+.vsbox p{margin:0;color:var(--mut)}
+.vsbox.old b{color:var(--mut)}
+.vsbox.new{border-color:var(--t);background:linear-gradient(135deg,rgba(31,191,122,.14),rgba(45,224,181,.06))}
+.vsbox.new b{color:var(--mint)}
+.stepst{margin:0 0 14px}
+#proceso .steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:860px){.vs{grid-template-columns:minmax(0,1fr)}#proceso .steps{grid-template-columns:minmax(0,1fr)}}
