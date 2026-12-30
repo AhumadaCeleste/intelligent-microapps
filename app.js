@@ -192,12 +192,83 @@ $('formbtns').innerHTML = (S.whatsapp ? '<button type="button" class="btn" id="b
   + (S.email ? '<button type="button" class="btn ghost" id="b-ml">Enviar por mail</button>' : '')
   + '<button type="button" class="btn ghost" id="b-cp">Copiar mensaje</button>';
 const go = url => { const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); };
-$('b-wa')?.addEventListener('click', () => { if (ok()) { go(`https://wa.me/${S.whatsapp}?text=${encodeURIComponent(msg())}`); $('formmsg').textContent = 'Se abrió WhatsApp con tu mensaje listo para enviar.'; } });
-$('b-ml')?.addEventListener('click', () => { if (ok()) { go(`mailto:${S.email}?subject=${encodeURIComponent('Consulta por microapps')}&body=${encodeURIComponent(msg())}`); $('formmsg').textContent = 'Se abrió tu programa de mail con el mensaje listo.'; } });
+$('b-wa')?.addEventListener('click', () => { if (ok()) { guardarContacto('whatsapp'); go(`https://wa.me/${S.whatsapp}?text=${encodeURIComponent(msg())}`); $('formmsg').textContent = 'Se abrió WhatsApp con tu mensaje listo para enviar.'; } });
+$('b-ml')?.addEventListener('click', () => { if (ok()) { guardarContacto('mail'); go(`mailto:${S.email}?subject=${encodeURIComponent('Consulta por microapps')}&body=${encodeURIComponent(msg())}`); $('formmsg').textContent = 'Se abrió tu programa de mail con el mensaje listo.'; } });
 $('b-cp').addEventListener('click', async () => {
   if (!ok()) return;
+  guardarContacto('copiar');
   try { await navigator.clipboard.writeText(msg()); $('formmsg').textContent = 'Mensaje copiado. Pegalo en el canal que prefieras.'; }
   catch { $('formmsg').textContent = msg(); }
 });
 $('form').addEventListener('submit', e => e.preventDefault());
+
+
+/* ---------- COMPARTIR, INSTALAR Y REGISTRO ANÓNIMO DE VISITAS ---------- */
+(function () {
+  const enClaudeX = /claude|anthropic/i.test(location.hostname);
+  const URL_SITIO = location.href.split('#')[0].split('?')[0];
+  const aviso = t => { const el = $('toast-im'); if (!el) return; el.textContent = t; el.classList.add('ver'); clearTimeout(aviso.t); aviso.t = setTimeout(() => el.classList.remove('ver'), 2600); };
+
+  // Registro anónimo: sin cookies, sin datos personales. Una visita = una pestaña abierta.
+  const R = (S.registro || '').trim();
+  const propia = (() => { try { return localStorage.getItem('im_admin') === '1'; } catch (e) { return false; } })();
+  let visita = '';
+  try { visita = sessionStorage.getItem('im_visita') || Math.random().toString(36).slice(2, 10); sessionStorage.setItem('im_visita', visita); } catch (e) { visita = Math.random().toString(36).slice(2, 10); }
+  const dispositivo = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'celular' : 'computadora';
+  const origen = (() => {
+    const q = new URLSearchParams(location.search).get('utm_source') || new URLSearchParams(location.search).get('de');
+    if (q) return q.slice(0, 40);
+    try { const h = document.referrer ? new URL(document.referrer).hostname : ''; return !h ? 'directo' : h === location.hostname ? 'el mismo sitio' : h.replace(/^www\./, '').replace(/^(l|lm|m)\./, ''); } catch (e) { return 'directo'; }
+  })();
+  window.imRegistrar = function (evento, detalle) {
+    if (!R || enClaudeX || propia) return;
+    const body = JSON.stringify({ visita, evento, detalle: detalle || '', pagina: location.pathname.split('/').pop() || 'inicio', origen, dispositivo });
+    try { fetch(R, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }); } catch (e) {}
+  };
+  window.guardarContacto = function (via) {
+    if (!R || enClaudeX) return;
+    const v = id => ($(id) && $(id).value || '').trim();
+    const body = JSON.stringify({ evento: 'contacto', nombre: v('f-n'), empresa: v('f-e'), rubro: v('f-r'), tarea: v('f-t'), contacto: v('f-c') });
+    try { fetch(R, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }); } catch (e) {}
+    imRegistrar('formulario', via);
+  };
+  imRegistrar('visita', '');
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a,button'); if (!a) return;
+    if (a.matches('.wa-float') || /wa\.me/.test(a.getAttribute('href') || '')) return imRegistrar('whatsapp', a.matches('.wa-float') ? 'botón flotante' : 'contacto');
+    const tile = a.closest('#appgrid .tile');
+    if (tile && a.matches('.appbtns a')) return imRegistrar('app', (tile.querySelector('h3') || {}).textContent + ' · ' + a.textContent.trim());
+    if (a.matches('.vsonido')) return imRegistrar('video', 'sonido');
+  });
+  if (window.IntersectionObserver) {
+    const vistas = new Set();
+    const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting && !vistas.has(x.target.id)) { vistas.add(x.target.id); imRegistrar('sección', x.target.id); } }), { threshold: .4 });
+    ['video', 'proceso', 'apps', 'ahorro', 'contacto'].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+  }
+
+  // Compartir
+  document.querySelectorAll('[data-share]').forEach(b => b.addEventListener('click', async () => {
+    const datos = { title: 'Intelligent Microapps · Celeste Ahumada', text: 'Mirá estas microapps a medida para comercios y empresas, se pueden probar:', url: URL_SITIO };
+    imRegistrar('compartir', '');
+    if (navigator.share) { try { await navigator.share(datos); } catch (e) {} return; }
+    try { await navigator.clipboard.writeText(URL_SITIO); aviso('Copié el enlace del sitio para que lo pegues donde quieras.'); }
+    catch (e) { window.open('https://wa.me/?text=' + encodeURIComponent(datos.text + ' ' + URL_SITIO), '_blank', 'noopener'); }
+  }));
+
+  // Instalar como app
+  let pedido = null;
+  const bInst = $('instalar');
+  const esIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) && !window.MSStream;
+  const yaInstalada = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
+  if (!enClaudeX && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedido = e; if (bInst) bInst.hidden = false; });
+  if (bInst && esIOS && !yaInstalada && !enClaudeX) bInst.hidden = false;
+  if (bInst) bInst.addEventListener('click', async () => {
+    imRegistrar('instalar', '');
+    if (pedido) { pedido.prompt(); try { await pedido.userChoice; } catch (e) {} pedido = null; bInst.hidden = true; }
+    else if (esIOS) $('instalar-ios').hidden = false;
+  });
+  $('instalar-ios-ok')?.addEventListener('click', () => { $('instalar-ios').hidden = true; });
+  window.addEventListener('appinstalled', () => { if (bInst) bInst.hidden = true; aviso('Listo, la app quedó instalada.'); });
+})();
 }

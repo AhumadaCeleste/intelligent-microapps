@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="Panel de administración de Intelligent Microapps: tablero de visitas anónimas del sitio (visitas por día, de dónde vienen, celular o computadora, apps abiertas, clics a WhatsApp) y lista de contactos que dejaron sus datos en el formulario. Pide la clave de administradora.">
+<title>Tablero de visitas · Intelligent Microapps</title>
+<link rel="icon" href="assets/icono.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a1626">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261230f">
+<style>
+.adm{max-width:1100px;margin:0 auto;padding:24px 20px 80px;display:grid;gap:18px}
+.adm h1{font-size:clamp(24px,3vw,32px);margin:0}
+.adm .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.adm .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.adm .card h2{font-size:17px;margin:0 0 12px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kp div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kp b{display:block;font:800 30px Montserrat,sans-serif;color:var(--ink)}
+.kp span{font-size:13px;color:var(--mut)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.barras{display:flex;align-items:end;gap:3px;height:150px}
+.barras i{flex:1;background:linear-gradient(180deg,var(--t),var(--g));border-radius:4px 4px 1px 1px;min-height:2px;position:relative}
+.ejes{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:6px}
+.lista{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.lista li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:14.5px}
+.lista em{grid-column:1/-1;display:block;height:6px;border-radius:4px;background:var(--bg2);overflow:hidden}
+.lista em i{display:block;height:100%;background:var(--t)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;color:var(--mut);font-weight:600;font-size:13px;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+.login{max-width:420px;margin:10vh auto;display:grid;gap:12px}
+.login input{min-height:46px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:16px;color:var(--ink)}
+.err{color:var(--bad)}
+.pasos{margin:0;padding-left:20px;display:grid;gap:8px}
+.pasos code{background:var(--bg2);padding:1px 6px;border-radius:6px}
+.filtro{display:flex;gap:6px;flex-wrap:wrap}
+.filtro button{background:var(--card);border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:6px 12px;cursor:pointer;font:600 14px Inter,sans-serif}
+.filtro button[aria-pressed=true]{background:var(--t);color:#06211a;border-color:transparent}
+</style>
+</head>
+<body>
+<main class="adm" id="adm"></main>
+<script src="config.js?v=20261230f"></script>
+<script>
+(function () {
+  'use strict';
+  const S = window.SITE || {}, R = (S.registro || '').trim(), $m = document.getElementById('adm');
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  try { localStorage.setItem('im_admin', '1'); } catch (e) {} // tus propias visitas no se cuentan desde este navegador
+  let dias = 30, datos = null;
+
+  if (!R) {
+    $m.innerHTML = `<div class="top"><h1>Tablero de visitas</h1><a class="btn ghost sm" href="./">Volver al sitio</a></div>
+    <section class="card"><h2>Falta conectar el registro de visitas</h2>
+    <p>Las visitas se guardan en una planilla de tu cuenta de Google. Se arma una sola vez, desde una computadora:</p>
+    <ol class="pasos">
+      <li>Abrí <b>sheets.new</b> y ponele de nombre <b>Visitas del sitio</b>.</li>
+      <li>En el menú, <b>Extensiones → Apps Script</b>. Borrá lo que aparece y pegá el código de <a href="admin/Codigo.gs" target="_blank" rel="noopener">este archivo</a>.</li>
+      <li>En <b>Configuración del proyecto</b> (el engranaje), en <b>Propiedades de la secuencia de comandos</b>, agregá una con el nombre <code>CLAVE_ADMIN</code> y la clave que elijas para entrar a este tablero.</li>
+      <li><b>Implementar → Nueva implementación → Aplicación web</b>. En "Ejecutar como" elegí <b>Yo</b> y en "Quién tiene acceso" elegí <b>Cualquier usuario</b>. Autorizá con tu cuenta.</li>
+      <li>Copiá la dirección que termina en <code>/exec</code> y mandásela a Claude para conectarla al sitio.</li>
+    </ol></section>`;
+    return;
+  }
+
+  function pedir(clave) {
+    return new Promise((ok, mal) => {
+      const cb = 'imcb' + Date.now(), sc = document.createElement('script');
+      const t = setTimeout(() => { delete window[cb]; sc.remove(); mal(new Error('No respondió el registro.')); }, 15000);
+      window[cb] = d => { clearTimeout(t); delete window[cb]; sc.remove(); ok(d); };
+      sc.onerror = () => { clearTimeout(t); delete window[cb]; mal(new Error('No se pudo leer el registro.')); };
+      sc.src = R + '?callback=' + cb + '&clave=' + encodeURIComponent(clave);
+      document.body.appendChild(sc);
+    });
+  }
+
+  function login(msg) {
+    $m.innerHTML = `<form class="login card" id="lf"><h1>Acceso administrador</h1><p class="muted">Tablero de visitas de Intelligent Microapps.</p>
+      <label>Clave<input id="clave" type="password" autocomplete="current-password" required></label>
+      ${msg ? `<p class="err">${esc(msg)}</p>` : ''}<button class="btn">Entrar</button><a class="muted" href="./">Volver al sitio</a></form>`;
+    document.getElementById('lf').onsubmit = async e => {
+      e.preventDefault(); const c = document.getElementById('clave').value;
+      try { const d = await pedir(c); if (d.error) return login(d.error); try { sessionStorage.setItem('im_clave', c); } catch (x) {} datos = d; pintar(); }
+      catch (x) { login(x.message); }
+    };
+  }
+
+  const cuenta = arr => { const m = {}; arr.forEach(v => { if (v) m[v] = (m[v] || 0) + 1; }); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
+  const lista = (pares, vacio) => { if (!pares.length) return `<p class="muted">${vacio}</p>`; const mx = pares[0][1]; return `<ul class="lista">${pares.slice(0, 8).map(([k, n]) => `<li><span>${esc(k)}</span><b>${n}</b><em><i style="width:${n / mx * 100}%"></i></em></li>`).join('')}</ul>`; };
+  const fecha = s => new Date(s).toLocaleString('es-AR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+  const enlace = c => { const t = String(c || '').trim(); if (/@/.test(t)) return `<a href="mailto:${esc(t)}">${esc(t)}</a>`; const n = t.replace(/\D/g, ''); if (n.length >= 8) return `<a href="https://wa.me/${n.length <= 10 ? '549' + n : n}" target="_blank" rel="noopener">${esc(t)}</a>`; return esc(t); };
+
+  function pintar() {
+    const desde = Date.now() - dias * 864e5;
+    const v = datos.visitas.map(r => ({ f: new Date(r[0]), visita: r[1], ev: r[2], det: r[3], pag: r[4], ori: r[5], disp: r[6] })).filter(x => x.f.getTime() >= desde);
+    const vis = v.filter(x => x.ev === 'visita');
+    const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+    const porDia = []; for (let i = dias - 1; i >= 0; i--) { const d = new Date(hoy); d.setDate(d.getDate() - i); porDia.push([d, vis.filter(x => x.f >= d && x.f < new Date(d.getTime() + 864e5)).length]); }
+    const mx = Math.max(1, ...porDia.map(x => x[1]));
+    const wa = v.filter(x => x.ev === 'whatsapp').length, apps = v.filter(x => x.ev === 'app'), comp = v.filter(x => x.ev === 'compartir').length, inst = v.filter(x => x.ev === 'instalar').length;
+    const llegaron = new Set(v.filter(x => x.ev === 'sección' && x.det === 'contacto').map(x => x.visita)).size;
+    const cont = datos.contactos.map(r => ({ f: r[0], nombre: r[1], empresa: r[2], rubro: r[3], tarea: r[4], contacto: r[5] })).reverse();
+    $m.innerHTML = `<div class="top"><div><h1>Tablero de visitas</h1><p class="muted">Visitas anónimas del sitio y contactos que dejaron sus datos.</p></div>
+      <div class="filtro">${[7, 30, 90].map(n => `<button type="button" data-d="${n}" aria-pressed="${n === dias}">${n} días</button>`).join('')}<button type="button" id="act">Actualizar</button><a class="btn ghost sm" href="./">Ver el sitio</a></div></div>
+    <section class="kp">
+      <div><b>${vis.length}</b><span>Visitas</span></div>
+      <div><b>${apps.length}</b><span>Apps abiertas</span></div>
+      <div><b>${wa}</b><span>Clics a WhatsApp</span></div>
+      <div><b>${llegaron}</b><span>Llegaron a Contacto</span></div>
+      <div><b>${cont.length}</b><span>Contactos que dejaron datos</span></div>
+      <div><b>${comp}</b><span>Veces compartido</span></div>
+    </section>
+    <section class="card"><h2>Visitas por día</h2><div class="barras">${porDia.map(([d, n]) => `<i style="height:${n / mx * 100}%" title="${d.toLocaleDateString('es-AR')}: ${n}"></i>`).join('')}</div><div class="ejes"><span>${porDia[0][0].toLocaleDateString('es-AR')}</span><span>hoy</span></div></section>
+    <section class="g2">
+      <div class="card"><h2>De dónde vienen</h2>${lista(cuenta(vis.map(x => x.ori)), 'Todavía sin visitas.')}</div>
+      <div class="card"><h2>Apps que más abren</h2>${lista(cuenta(apps.map(x => x.det.split(' · ')[0])), 'Nadie abrió apps todavía.')}</div>
+      <div class="card"><h2>Dispositivo</h2>${lista(cuenta(vis.map(x => x.disp)), 'Todavía sin visitas.')}</div>
+      <div class="card"><h2>Hasta dónde bajan</h2>${lista(cuenta(v.filter(x => x.ev === 'sección').map(x => ({ video: 'Video', proceso: 'Cómo trabajo', apps: 'Mis apps', ahorro: 'Calculadora de ahorro', contacto: 'Contacto' })[x.det] || x.det)), 'Sin datos todavía.')}${inst ? `<p class="muted">Tocaron "Instalar la app" ${inst} veces.</p>` : ''}</div>
+    </section>
+    <section class="card"><h2>Contactos que dejaron sus datos</h2>${cont.length ? `<div class="scroll"><table><thead><tr><th>Fecha</th><th>Nombre</th><th>Empresa</th><th>Rubro</th><th>Tarea</th><th>Contacto</th></tr></thead><tbody>${cont.map(c => `<tr><td>${fecha(c.f)}</td><td>${esc(c.nombre)}</td><td>${esc(c.empresa)}</td><td>${esc(c.rubro)}</td><td>${esc(c.tarea)}</td><td>${enlace(c.contacto)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">Todavía nadie completó el formulario.</p>'}</section>
+    <p class="muted" style="font-size:13px">Las visitas son anónimas: no se guardan nombres, direcciones IP ni cookies, así que no se puede saber quién entró. Solo figuran con nombre quienes completan el formulario de contacto. Tus propias visitas desde este navegador no se cuentan.</p>`;
+    $m.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { dias = +b.dataset.d; pintar(); });
+    document.getElementById('act').onclick = arrancar;
+  }
+
+  async function arrancar() {
+    let c = ''; try { c = sessionStorage.getItem('im_clave') || ''; } catch (e) {}
+    if (!c) return login('');
+    try { const d = await pedir(c); if (d.error) return login(d.error); datos = d; pintar(); } catch (e) { login(e.message); }
+  }
+  arrancar();
+})();
+</script>
+</body>
+</html>

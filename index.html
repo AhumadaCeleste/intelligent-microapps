@@ -10,9 +10,12 @@
 <meta property="og:description" content="Soluciones IA y microapps para empresas: herramientas a medida que se entregan en pocos días.">
 <meta property="og:image" content="assets/logo-completo.jpg">
 <link rel="icon" href="assets/icono.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a1626">
+<link rel="apple-touch-icon" href="assets/pwa/apple-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261230e">
+<link rel="stylesheet" href="styles.css?v=20261230f">
 </head>
 <body>
 
@@ -25,6 +28,7 @@
       <a href="#soluciones">Soluciones</a>
       <a href="#apps">Mis apps</a>
       <a href="#ahorro">Ahorro</a>
+      <button type="button" class="navshare" data-share aria-label="Compartir este sitio"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Compartir</span></button>
       <a href="#contacto" class="btn sm">Contacto</a>
     </nav>
     <button class="menu" id="menu" aria-label="Abrir menú" aria-expanded="false">☰</button>
@@ -181,9 +185,11 @@
       <label>Tu nombre<input id="f-n" autocomplete="name" required></label>
       <label>Empresa<input id="f-e" autocomplete="organization"></label>
       <label>Rubro<select id="f-r"><option>Comercio</option><option>Industria</option><option>Servicios profesionales</option><option>Educación o capacitación</option><option>Salud</option><option>Otro</option></select></label>
+      <label>Tu WhatsApp o mail, para responderte<input id="f-c" autocomplete="email" placeholder="Opcional"></label>
       <label>¿Qué tarea querés automatizar?<textarea id="f-t" rows="4" required placeholder="Por ejemplo: todos los lunes armamos a mano el reporte de ventas de la semana"></textarea></label>
       <div class="formbtns" id="formbtns"></div>
       <p class="formmsg" id="formmsg" role="status"></p>
+      <p class="privacy">Lo que escribas acá lo uso solo para responderte.</p>
     </form>
   </div>
 </section>
@@ -192,13 +198,22 @@
 <footer class="foot">
   <div class="wrap footin">
     <span class="brand"><img src="assets/icono.png" alt="" width="28" height="29"><span><b>Intelligent Microapps</b><small>Celeste Ahumada · Córdoba, Argentina</small></span></span>
-    <span class="muted">Las demos de este sitio usan datos inventados.</span>
+    <div class="footacts">
+      <button type="button" class="btn ghost sm" data-share>Compartir el sitio</button>
+      <button type="button" class="btn ghost sm" id="instalar" hidden>Instalar la app</button>
+    </div>
+  </div>
+  <div class="wrap footlegal">
+    <span>Las demos usan datos inventados. Las visitas se miden de forma anónima, sin cookies ni datos personales.</span>
+    <a href="admin.html" class="adminlink">Acceso administrador</a>
   </div>
 </footer>
+<div class="toast-im" id="toast-im" role="status"></div>
+<div class="instalar-ios" id="instalar-ios" hidden><p>Para instalarla en iPhone, tocá <b>Compartir</b> en Safari y después <b>Agregar a inicio</b>.</p><button type="button" class="btn sm" id="instalar-ios-ok">Entendido</button></div>
 
 <a class="wa-float" href="https://wa.me/5493512025742?text=Hola%20Celeste%2C%20vi%20tu%20sitio%20de%20Intelligent%20Microapps%20y%20quiero%20hacerte%20una%20consulta." target="_blank" rel="noopener" aria-label="Escribime por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.5-.4z"/></svg><span>Escribime</span></a>
-<script src="config.js?v=20261230e"></script>
-<script src="app.js?v=20261230e"></script>
+<script src="config.js?v=20261230f"></script>
+<script src="app.js?v=20261230f"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

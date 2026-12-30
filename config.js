@@ -10,6 +10,8 @@ window.SITE = {
   whatsapp: "5493512025742",       // solo números con código de país, ejemplo: "5493510000000"
   linkedin: "",       // enlace completo a tu perfil
   instagram: "",      // usuario sin @
+  // Dirección del registro de visitas (Google Apps Script). Vacío = no se registra nada.
+  registro: "",
   // Enlaces a las copias de demostración cuando el sitio se ve como página de Claude
   appsClaude: {
     plandual: "https://claude.ai/artifact/VXgYWnGUKk5kRG9AZAD5oQ",

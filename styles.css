@@ -312,3 +312,18 @@ a.vsonido{bottom:16px}
 .stepst{margin:0 0 14px}
 #proceso .steps{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:860px){.vs{grid-template-columns:minmax(0,1fr)}#proceso .steps{grid-template-columns:minmax(0,1fr)}}
+/* ---------- compartir, instalar, pie ---------- */
+.navshare{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:999px;min-height:40px;padding:0 14px;font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+.navshare svg{width:18px;height:18px;fill:none;stroke:var(--t);stroke-width:2;stroke-linecap:round}
+.navshare:hover{border-color:var(--t)}
+.footacts{display:flex;gap:8px;flex-wrap:wrap}
+.footlegal{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:var(--mut)}
+.adminlink{font-size:12px;color:var(--mut);text-decoration:none;opacity:.7}
+.adminlink:hover{opacity:1;color:var(--t)}
+.privacy{margin:0;font-size:13px;color:var(--mut)}
+.toast-im{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(10px);opacity:0;pointer-events:none;background:var(--bg2);border:1px solid var(--t);color:var(--ink);padding:10px 16px;border-radius:12px;font-size:15px;transition:.25s;z-index:10000;max-width:90vw;text-align:center}
+.toast-im.ver{opacity:1;transform:translateX(-50%)}
+.instalar-ios{position:fixed;left:16px;right:16px;bottom:90px;z-index:10000;background:var(--bg2);border:1px solid var(--t);border-radius:16px;padding:16px;display:grid;gap:10px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.instalar-ios[hidden]{display:none}
+.instalar-ios p{margin:0}
+@media(max-width:900px){.navshare{justify-content:center}}
