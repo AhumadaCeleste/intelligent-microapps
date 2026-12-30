@@ -7,7 +7,7 @@ window.SITE = {
   videoPortada: "video/portada.jpg",
   // Contacto. Dejá vacío lo que no quieras mostrar.
   email: "",          // ejemplo: "hola@intelligentmicroapps.com"
-  whatsapp: "",       // solo números con código de país, ejemplo: "5493510000000"
+  whatsapp: "5493512025742",       // solo números con código de país, ejemplo: "5493510000000"
   linkedin: "",       // enlace completo a tu perfil
   instagram: "",      // usuario sin @
   // Enlaces a las copias de demostración cuando el sitio se ve como página de Claude
