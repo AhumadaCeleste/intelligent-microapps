@@ -62,22 +62,22 @@ td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
     <ol class="pasos">
       <li>Abrí <b>sheets.new</b> y ponele de nombre <b>Visitas del sitio</b>.</li>
       <li>En el menú, <b>Extensiones → Apps Script</b>. Borrá lo que aparece y pegá el código de <a href="admin/Codigo.gs" target="_blank" rel="noopener">este archivo</a>.</li>
-      <li>En <b>Configuración del proyecto</b> (el engranaje), en <b>Propiedades de la secuencia de comandos</b>, agregá una con el nombre <code>CLAVE_ADMIN</code> y la clave que elijas para entrar a este tablero.</li>
+      <li>En <b>Configuración del proyecto</b> (el engranaje), en <b>Propiedades de la secuencia de comandos</b>, agregá una con el nombre <code>CLAVE_ADMIN</code> y la clave que elijas para entrar a este tablero (12 caracteres o más).</li>
       <li><b>Implementar → Nueva implementación → Aplicación web</b>. En "Ejecutar como" elegí <b>Yo</b> y en "Quién tiene acceso" elegí <b>Cualquier usuario</b>. Autorizá con tu cuenta.</li>
       <li>Copiá la dirección que termina en <code>/exec</code> y mandásela a Claude para conectarla al sitio.</li>
     </ol></section>`;
     return;
   }
 
-  function pedir(clave) {
-    return new Promise((ok, mal) => {
-      const cb = 'imcb' + Date.now(), sc = document.createElement('script');
-      const t = setTimeout(() => { delete window[cb]; sc.remove(); mal(new Error('No respondió el registro.')); }, 15000);
-      window[cb] = d => { clearTimeout(t); delete window[cb]; sc.remove(); ok(d); };
-      sc.onerror = () => { clearTimeout(t); delete window[cb]; mal(new Error('No se pudo leer el registro.')); };
-      sc.src = R + '?callback=' + cb + '&clave=' + encodeURIComponent(clave);
-      document.body.appendChild(sc);
-    });
+  // La clave viaja dentro del pedido, nunca en la dirección.
+  async function pedir(clave) {
+    const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 20000);
+    try {
+      const r = await fetch(R, { method: 'POST', redirect: 'follow', cache: 'no-store', signal: ctrl.signal,
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ evento: 'admin', clave }) });
+      return JSON.parse(await r.text());
+    } catch (e) { throw new Error(e.name === 'AbortError' ? 'No respondió el registro.' : 'No se pudo leer el registro.'); }
+    finally { clearTimeout(t); }
   }
 
   function login(msg) {

@@ -228,7 +228,7 @@ $('form').addEventListener('submit', e => e.preventDefault());
   window.guardarContacto = function (via) {
     if (!R || enClaudeX) return;
     const v = id => ($(id) && $(id).value || '').trim();
-    const body = JSON.stringify({ evento: 'contacto', nombre: v('f-n'), empresa: v('f-e'), rubro: v('f-r'), tarea: v('f-t'), contacto: v('f-c') });
+    const body = JSON.stringify({ evento: 'contacto', nombre: v('f-n'), empresa: v('f-e'), rubro: v('f-r'), tarea: v('f-t'), contacto: v('f-c'), web: v('f-web') });
     try { fetch(R, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }); } catch (e) {}
     imRegistrar('formulario', via);
   };
