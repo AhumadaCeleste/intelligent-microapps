@@ -57,11 +57,11 @@ const appUrl = a => !a.u ? '' : esWeb(a.u) ? a.u : (enClaude && (S.appsClaude ||
 const demoUrl = a => a.d ? (enClaude && (S.appsClaude || {})[a.k]) || a.d : '';
 const apps = [
   {k:'cualitar', u:'demos/cualitar/index.html', t:'Gestión para consultoras', w:'Propuesta de ejemplo · consultoría de empresas', l:['Clientes y proyectos con su avance', 'Tareas del equipo y agenda', 'Registro de mejora continua'], b:['Propuesta', 'Datos de muestra']},
+  {k:'flip', u:'demos/flip-propup/index.html', t:'Flip PropUp', w:'Inversión inmobiliaria · uso privado', l:['Robot que revisa avisos todos los días', 'Historial de precios de cada propiedad', 'Resumen diario por mail'], b:['Automatización']},
   {k:'plandual', u:'https://plandual.github.io/plandual/', d:'demos/plan-dual/index.html', dt:'Probar certificados y tablero', t:'Plan Dual', w:'Plataforma · educación y empresas', l:['Adhesión de escuelas y relevamiento con tablero', 'Confirmación de asistencia y acreditación a jornadas', 'Certificados que se validan con DNI y apellido', 'Muro de experiencias y panel de administración'], b:['Plataforma', 'Panel con acceso']},
   {k:'panelim', u:'https://ingenieriametalurgicautn.github.io/ingenieriametalurgica.utn/', d:'demos/panel-im/index.html', dt:'Probar el panel de aspirantes', t:'Ingeniería Metalúrgica · Panel IM', w:'Universidad · ingreso a una carrera', l:['Web de preinscripción con trivia interactiva', 'Panel de aspirantes con tablero', 'Seguimiento de consultante a estudiante'], b:['Plataforma', 'Panel con acceso']},
   {k:'red', u:'demos/red-inclusion/index.html', t:'Red Inclusión', w:'Educación · equipo de inclusión', l:['Sondeos de estilos de aprendizaje', 'Comunidad de inquietudes y soluciones', 'Novedades con moderación, funciona sin conexión'], b:['Sin conexión']},
-  {k:'gestion', u:'demos/gestion/index.html', t:'Gestión de equipo', w:'Organización pública · equipo de trabajo', l:['Agenda compartida y tablero de tareas', 'Actas de las reuniones semanales', 'Archivos y equipo en un mismo lugar'], b:['Sistema interno', 'Acceso solo del equipo']},
-  {k:'flip', u:'demos/flip-propup/index.html', t:'Flip PropUp', w:'Inversión inmobiliaria · uso privado', l:['Robot que revisa avisos todos los días', 'Historial de precios de cada propiedad', 'Resumen diario por mail'], b:['Automatización']},
+  {k:'gestion', u:'demos/gestion/index.html', t:'Gestión de equipo', w:'Organización pública · equipo de trabajo', l:['Agenda compartida y tablero de tareas', 'Actas de las reuniones semanales', 'Archivos y equipo en un mismo lugar'], b:['Sistema interno', 'Acceso solo del equipo']}
 ];
 $('appgrid').innerHTML = apps.map(a => `<div class="tile"><div class="apphead">${IMG[a.k] ? `<img src="${IMG[a.k]}" alt="Ícono de ${a.t}" width="64" height="64">` : `<span class="gen"><svg viewBox="0 0 24 24">${icons.box}</svg></span>`}<div><h3>${a.t}</h3><span class="who">${a.w}</span></div></div>
   <div class="badges">${a.b.map(x => `<span class="badge">${x}</span>`).join('')}</div><ul>${a.l.map(x => `<li>${x}</li>`).join('')}</ul>
@@ -117,9 +117,9 @@ const sols = [
   ['Atención al cliente', 'doc', 'Reclamos y sugerencias', 'Un canal ordenado con seguimiento hasta la respuesta.'],
   ['Personas', 'people', 'Presentismo y licencias', 'Registro simple de asistencia, permisos y vacaciones.'],
   ['Personas', 'cap', 'Inducción de personal nuevo', 'Recorrido guiado con materiales y checklist del primer mes.'],
-  ['Capacitación', 'cap', 'Sondeos y evaluaciones', 'Formularios interactivos con resultados al instante.'],
-  ['Capacitación', 'spark', 'Trivia y juegos para eventos', 'Dinámicas para ferias, jornadas y promociones.'],
-  ['Capacitación', 'chart', 'Seguimiento de inscripciones', 'De la consulta a la inscripción, con tablero de avance.']
+  ['Marketing', 'chat', 'Encuestas a clientes', 'Preguntas cortas después de cada compra, con resultados al instante.'],
+  ['Marketing', 'spark', 'Juegos y sorteos para promociones', 'Dinámicas para ferias, vidrieras y redes que suman contactos.'],
+  ['Marketing', 'cart', 'Seguimiento de pedidos online', 'Del mensaje del cliente al pedido entregado, con tablero de avance.']
 ];
 const areas = ['Todas', ...new Set(sols.map(s => s[0]))];
 let area = 'Todas';
