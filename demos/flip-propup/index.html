@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:search" content="Copia de demostración de Flip PropUp, una app para detectar propiedades subvaluadas para comprar, refaccionar y revender, con datos inventados. Incluye búsqueda con filtros, termómetro de oportunidad por metro cuadrado, ficha con historial de precios y calculadora de inversión, seguimientos, búsquedas guardadas y panel de mercado por barrio. Estilo oscuro pizarra con verde menta.">
+<title>Flip PropUp · demo</title>
+<link rel="icon" href="isotipo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="barra">
+  <a href="#/buscar" class="logo" aria-label="Flip PropUp, inicio"><img src="logo.svg" alt="Flip PropUp" width="111" height="34"></a>
+  <nav aria-label="Secciones" id="nav">
+    <a href="#/buscar">Buscar</a>
+    <a href="#/mercado">Mercado</a>
+    <a href="#/seguimientos">Mis seguimientos</a>
+    <a href="#/busquedas">Búsquedas guardadas</a>
+  </nav>
+  <div class="usuario"><span>Invitado · demo</span></div>
+</header>
+<main class="contenido" id="app" aria-live="polite"></main>
+<div class="toast" id="toast" role="status"></div>
+<script src="datos.js"></script>
+<script src="app.js"></script>
+<script>window.DEMO={titulo:'Flip PropUp',bajada:'Detecta propiedades por debajo del precio de mercado. Entrás directo, sin usuario ni clave.',icono:'demo-icono.png'};</script>
+<script src="demo-acceso.js"></script>
+</body>
+</html>

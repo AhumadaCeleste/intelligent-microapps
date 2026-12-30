@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Demo · Panel de aspirantes</title>
+<meta name="claude:search" content="Copia de demostración de un panel de aspirantes de una carrera universitaria, con datos inventados. Muestra etapas, pendientes del día, ficha de cada aspirante, requisitos, mensajes, difusión, usuarios y auditoría. Estilo panel administrativo azul con acentos rosa.">
+<meta name="theme-color" content="#001484">
+<link rel="apple-touch-icon" href="demo-icono.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Panel IM">
+<link rel="icon" href="demo-icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/admin.css?v=5.2">
+<link rel="stylesheet" href="assets/css/app.css?v=5.2">
+</head>
+<body>
+
+<!-- ============ INGRESO ============ -->
+<section id="login" class="login">
+  <div class="login-card">
+    <img src="demo-icono.png" alt="Panel IM">
+    <h1>Panel de aspirantes</h1>
+    <p>Entrando a la demostración…</p>
+    <div id="gbtn" class="gbtn"></div>
+    <p class="lerr" id="lErr" role="alert"></p>
+    <button class="im-inst grande" data-instalar hidden><span class="im-ic">📲</span><span><b>Descargar la app del panel</b><small>Para el equipo: seguí a los aspirantes desde el celular</small></span></button>
+    <ul class="sec-list">
+      <li>🔒 No se guardan contraseñas: usás la seguridad de tu cuenta de Google.</li>
+      <li>⏱ La sesión se cierra sola después de un rato sin uso.</li>
+      <li>📝 Cada acceso a datos personales queda registrado.</li>
+    </ul>
+    <a href="#" data-volver class="back">◂ Volver al sitio</a>
+  </div>
+</section>
+
+<!-- ============ PANEL ============ -->
+<div id="app" hidden>
+  <header class="top">
+    <div class="top-in">
+      <img src="demo-icono.png" alt="">
+      <div class="ttl">Panel de aspirantes<span>Carrera de Ingeniería · Facultad Demo</span></div>
+      <nav class="tabs" id="tabs" role="tablist">
+        <button class="tab on" data-tab="seg" role="tab">Seguimiento</button>
+        <button class="tab adm" data-tab="usr" role="tab">Usuarios</button>
+        <button class="tab adm" data-tab="aud" role="tab">Auditoría</button>
+      </nav>
+      <div class="sp"></div>
+      <span class="who" id="who"></span>
+      <button class="btn btn-ghost inbox" id="bInbox" title="Mensajes sin leer">💬 <i id="inboxN">0</i></button>
+      <button class="btn btn-ghost" id="bRefresh" title="Actualizar">↻</button>
+      <a class="btn btn-ghost" href="#" data-volver title="Volver al sitio">🌐 Web principal</a>
+      <button class="btn im-cab" data-instalar hidden title="Instalar el panel como app en el celular o la compu">📲 Instalar app</button>
+      <button class="btn btn-ghost adm" id="bCsv">⬇ Exportar</button>
+      <button class="btn btn-ghost" id="bOut">Salir</button>
+    </div>
+  </header>
+
+  <!-- SEGUIMIENTO -->
+<div class="im-banner adm-w" data-instalar-banner hidden>
+  <img src="demo-icono.png" alt="" class="im-banner-ic">
+  <div class="im-banner-tx"><b>Descargá el panel como app</b><span>Seguí a los aspirantes desde el celular, con su propio ícono.</span></div>
+  <button class="im-banner-bt" data-instalar>📲 Instalar app</button>
+  <button class="im-banner-x" data-ocultar title="Ahora no" aria-label="Cerrar aviso">✕</button>
+</div>
+  <main class="main" id="tab-seg">
+    <section class="stages" id="stages"></section>
+
+    <section class="today">
+      <div class="today-head">
+        <h2>Para hoy</h2>
+        <details class="rule"><summary>¿Cuándo un seguimiento está vencido?</summary>
+          <p id="ruleTxt"></p>
+        </details>
+      </div>
+      <div id="agenda" class="agenda"></div>
+    </section>
+
+    <section class="panel list">
+      <div class="filters">
+        <input id="q" type="search" placeholder="Buscar por nombre, DNI, email, colegio, localidad…">
+        <select id="fTipo"><option value="">Preinscripciones y consultas</option><option>Preinscripción</option><option>Consulta</option></select>
+        <select id="fSit"><option value="">Todas las situaciones</option></select>
+        <select id="fDoc">
+          <option value="">Documentación: todas</option>
+          <option value="falta">Les falta documentación</option>
+          <option value="ok">Documentación completa</option>
+        </select>
+        <label class="tog"><input type="checkbox" id="fPend"> Solo pendientes</label>
+        <label class="tog"><input type="checkbox" id="fMsg"> Mensajes sin leer</label>
+      </div>
+      <div class="bulk" id="bulk"><span id="bulkTxt"></span><button class="btn btn-pink ed" id="bDif">📣 Enviar mensaje a estos <b id="difN">0</b></button></div>
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead><tr>
+            <th data-sort="Apellidos">Persona</th><th>Contacto</th><th data-sort="Estado">Condición</th><th data-sort="Situación">Situación</th>
+            <th>Avance</th><th data-sort="_venc">Seguimiento</th><th data-sort="Fecha">Ingresó</th>
+          </tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <p class="empty" id="empty" hidden>No hay registros con esos filtros.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- USUARIOS -->
+  <main class="main" id="tab-usr" hidden>
+    <section class="panel">
+      <h2>Habilitar acceso</h2>
+      <p class="hint">La persona entra con su cuenta de Google (Gmail o cuenta institucional de Google). Podés quitarle el acceso cuando quieras: se desconecta en el momento.</p>
+      <div class="ufm">
+        <label>Email<input id="uEmail" type="email" placeholder="nombre@gmail.com"></label>
+        <label>Nombre<input id="uNombre" placeholder="Nombre y apellido"></label>
+        <label>Rol
+          <select id="uRol">
+            <option value="editor">Editor/a — ve y hace seguimiento</option>
+            <option value="lector">Lector/a — solo consulta, sin datos personales</option>
+            <option value="admin">Administrador/a — todo, incluso usuarios y borrar</option>
+          </select>
+        </label>
+        <button class="btn btn-pink" id="uSave">Habilitar</button>
+      </div>
+      <p class="uerr" id="uErr"></p>
+    </section>
+    <section class="panel">
+      <h2>Personas con acceso</h2>
+      <div class="table-wrap"><table class="tbl"><thead><tr><th>Persona</th><th>Rol</th><th>Estado</th><th>Último acceso</th><th></th></tr></thead><tbody id="uBody"></tbody></table></div>
+    </section>
+  </main>
+
+  <!-- AUDITORÍA -->
+  <main class="main" id="tab-aud" hidden>
+    <section class="panel">
+      <h2>Registro de actividad</h2>
+      <p class="hint">Últimos 300 movimientos: ingresos, accesos a datos personales, ediciones, bajas, exportaciones y eliminaciones.</p>
+      <div class="table-wrap"><table class="tbl"><thead><tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Registro</th><th>Detalle</th></tr></thead><tbody id="aBody"></tbody></table></div>
+    </section>
+  </main>
+</div>
+
+<!-- ============ FICHA ============ -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="d-head">
+    <div>
+      <p class="d-id" id="dId"></p>
+      <h2 id="dName" title="Ver los datos que cargó" role="button" tabindex="0"></h2>
+      <p class="d-meta" id="dMeta"></p>
+    </div>
+    <button class="x" id="dClose" aria-label="Cerrar">✕</button>
+  </div>
+  <div class="d-quick" id="dQuick"></div>
+  <div class="d-body" id="dBody">
+    <section class="d-cond">
+      <div class="pipe" id="dPipe"></div>
+      <p class="pipe-hint" id="dPipeHint"></p>
+      <label>Situación<select id="dSit"></select></label>
+      <div class="baja-info" id="dBajaInfo" hidden></div>
+    </section>
+
+    <details class="stage" data-st="1"><summary><span class="st-n">1</span>Contacto<em id="st1"></em></summary><div class="st-b" id="stb1"></div></details>
+    <details class="stage" data-st="2"><summary><span class="st-n">2</span>Ingreso (cursillo)<em id="st2"></em></summary><div class="st-b" id="stb2"></div></details>
+    <details class="stage" data-st="3"><summary><span class="st-n">3</span>Para ser estudiante<em id="st3"></em></summary><div class="st-b" id="stb3"></div></details>
+
+    <details class="stage" data-st="doc" id="dDocBox"><summary><span class="st-n">📄</span>Documentación<em id="stDoc"></em></summary><div class="st-b" id="stbDoc"><p class="hint">Cargando…</p></div></details>
+
+    <details class="stage" data-st="msg" id="dMsgBox"><summary><span class="st-n">💬</span>Mensajes<em id="stMsg"></em></summary>
+      <div class="st-b">
+        <div class="thread" id="mThread"><p class="hint">Cargando…</p></div>
+        <div class="ed">
+          <textarea id="mTxt" rows="2" placeholder="Respondé al aspirante… (lo ve en Mi ingreso)"></textarea>
+          <div class="msend"><label class="tog"><input type="checkbox" id="mMail" checked> Avisarle por email</label><button class="btn btn-navy" id="mSend">Enviar</button></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="stage" data-st="seg" open><summary><span class="st-n">✎</span>Seguimiento<em id="stLog"></em></summary>
+      <div class="st-b">
+        <div class="acts" id="dActs"></div>
+        <textarea id="lDet" rows="2" placeholder="¿Qué pasó? Ej.: le escribí por WhatsApp, quedó en venir al pre-cursillo."></textarea>
+        <div class="grid2">
+          <label>Próximo contacto<input id="lProx" type="date"></label>
+          <div class="end"><button class="btn btn-navy" id="lSave">Registrar</button></div>
+        </div>
+        <ol class="timeline" id="dLog"></ol>
+      </div>
+    </details>
+
+    <details class="stage" data-st="obs"><summary><span class="st-n">i</span>Notas y próximos pasos</summary>
+      <div class="st-b">
+        <label>Próximo contacto<input id="dProx" type="date"></label>
+        <label>Observaciones<textarea id="dObs" rows="3"></textarea></label>
+      </div>
+    </details>
+
+    <details class="stage" data-st="datos" id="dDatosBox"><summary><span class="st-n">👤</span>Datos personales</summary>
+      <div class="st-b"><p class="hint" id="dDatosMsg">Se cargan al abrir esta sección (queda registrado).</p><div class="grid2" id="dData"></div></div>
+    </details>
+
+    <div class="d-danger">
+      <button class="btn btn-ghost-dark" id="dBaja">Dar de baja…</button>
+      <button class="btn btn-danger adm" id="dDel">Eliminar registro</button>
+    </div>
+  </div>
+  <div class="d-foot"><span id="dDirty"></span><button class="btn btn-pink" id="dSave">Guardar cambios</button></div>
+</aside>
+
+<!-- Baja -->
+<div class="modal" id="mBaja"><div class="mbox">
+  <h3>Dar de baja</h3>
+  <p id="mBajaName"></p>
+  <label>Motivo<select id="bMot"></select></label>
+  <label>Detalle (opcional)<textarea id="bDet" rows="3" placeholder="Ej.: consiguió trabajo en horario nocturno"></textarea></label>
+  <label class="tog"><input type="checkbox" id="bMail"> Enviarle un email para que nos cuente el motivo con 1 clic</label>
+  <p class="merr" id="bErr"></p>
+  <div class="macts"><button class="btn btn-ghost-dark" id="bNo">Cancelar</button><button class="btn btn-pink" id="bOk">Confirmar baja</button></div>
+</div></div>
+
+<!-- Eliminar -->
+<div class="modal" id="mDel"><div class="mbox">
+  <h3>Eliminar registro</h3>
+  <p>Se quita de la lista y de su historial de seguimiento. Queda una copia en la hoja <b>Papelera</b> por seguridad.</p>
+  <p class="big" id="mDelName"></p>
+  <label>Escribí <b>ELIMINAR</b> para confirmar<input id="delTxt" autocomplete="off"></label>
+  <p class="merr" id="delErr"></p>
+  <div class="macts"><button class="btn btn-ghost-dark" id="delNo">Cancelar</button><button class="btn btn-danger" id="delOk">Eliminar</button></div>
+</div></div>
+
+<!-- Difusión -->
+<div class="modal" id="mDif"><div class="mbox wide">
+  <h3>📣 Mensaje a <span id="difTit"></span></h3>
+  <div id="difForm">
+    <details class="dests"><summary id="difDest"></summary><p id="difList"></p></details>
+    <label>Plantilla<select id="difTpl"></select></label>
+    <label>Asunto (email)<input id="difAs" maxlength="150"></label>
+    <label>Mensaje<textarea id="difTxt" rows="6" maxlength="3000"></textarea></label>
+    <p class="vars">Variables: <button data-v="{nombre}">{nombre}</button> <button data-v="{documentos}">{documentos}</button> <button data-v="{pasos}">{pasos}</button> — se completan con los datos de cada persona.</p>
+    <div class="chans">
+      <label class="tog"><input type="checkbox" id="cPortal" checked> Mi ingreso (mensaje en su portal)</label>
+      <label class="tog"><input type="checkbox" id="cEmail" checked> Email automático <small id="cuotaTxt"></small></label>
+      <label class="tog"><input type="checkbox" id="cWa"> WhatsApp (te armo un botón por persona)</label>
+    </div>
+    <div class="prev"><b>Vista previa · <span id="prevN"></span></b><p id="prevTxt"></p></div>
+    <p class="merr" id="difErr"></p>
+    <div class="macts"><button class="btn btn-ghost-dark" id="difNo">Cancelar</button><button class="btn btn-pink" id="difOk">Enviar</button></div>
+  </div>
+  <div id="difRes" hidden>
+    <p class="big" id="difResTxt"></p>
+    <div id="waList" class="walist"></div>
+    <div class="macts"><button class="btn btn-navy" id="difFin">Listo</button></div>
+  </div>
+</div></div>
+
+<!-- Sugerencias -->
+<button class="sug-fab" id="bSug" hidden title="Contanos qué mejorarías del panel">💡 <span>Sugerir mejoras o cambios</span></button>
+<div class="modal" id="mSug"><div class="mbox">
+  <h3>💡 Sugerir mejoras o cambios</h3>
+  <p>¿Algo que no funciona, que falta o que harías distinto en el panel? Escribilo acá y le llega por email a quien desarrolla la web.</p>
+  <label>Tu nombre<input id="sNom" maxlength="100" placeholder="Nombre y apellido"></label>
+  <label>¿Qué necesitás?<textarea id="sTxt" rows="6" maxlength="3000" placeholder="Ej.: me serviría poder filtrar por colegio, o que la ficha muestre el teléfono arriba…"></textarea></label>
+  <p class="merr" id="sErr"></p>
+  <div class="macts"><button class="btn btn-ghost-dark" id="sNo">Cancelar</button><button class="btn btn-pink" id="sOk">Enviar sugerencia</button></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script src="mock.js"></script>
+<script src="assets/js/admin.js?v=5.2"></script>
+<script>window.DEMO={titulo:'Panel IM',bajada:'Panel de aspirantes de una carrera universitaria: seguimiento, requisitos, mensajes y difusión. Ingresá con el usuario de la demo.',icono:'demo-icono.png',entrar:function(){window.imHandleCredential&&window.imHandleCredential('demo');}};</script>
+<script src="demo-acceso.js"></script>
+</body>
+</html>

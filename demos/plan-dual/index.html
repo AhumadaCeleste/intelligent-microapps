@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:search" content="Copia de demostración de una plataforma de formación en empresas, con datos inventados. Incluye búsqueda y descarga de certificados en PDF, validación con QR, saberes complementarios y un tablero de resultados de encuesta con filtros. Estilo institucional azul marino con acentos naranja.">
+<title>Plan Dual · demo</title>
+<link rel="icon" href="demo-icono.png">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1B2E5E;--orange:#C55A11;--green:#52A14D;--muted:#5A6685;--light:#F4F6FA;--line:#E3E8F2}
+*{box-sizing:border-box}body{margin:0;font-family:Lato,Arial,sans-serif;color:var(--navy);background:var(--light)}
+header{background:var(--navy);color:#fff}header .w{max-width:1000px;margin:0 auto;padding:18px 20px;display:flex;gap:14px;align-items:center}
+header img{width:52px;height:52px;border-radius:50%;background:#fff}header small{display:block;font-size:11px;letter-spacing:2.5px;color:#E07B39;font-weight:900}
+header b{font-family:Lora,serif;font-size:22px}
+main{max-width:1000px;margin:0 auto;padding:28px 20px 80px}
+h1{font-family:Lora,serif;font-size:30px;margin:0 0 8px}p.l{color:var(--muted);margin:0 0 24px;max-width:62ch}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+a.m{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;text-decoration:none;color:inherit;box-shadow:0 6px 18px rgba(27,46,94,.06)}
+a.m:hover{border-color:var(--orange)}a.m span{font-size:28px}a.m h2{font-family:Lora,serif;font-size:19px;margin:8px 0 4px}a.m p{color:var(--muted);font-size:14.5px;margin:0}
+.tip{margin-top:22px;background:#fff;border-left:4px solid var(--green);border-radius:10px;padding:12px 16px;font-size:15px}
+</style>
+</head>
+<body>
+<header><div class="w"><img src="demo-icono.png" alt=""><div><small>PLAN DUAL · DEMO</small><b>Plataforma de Formación Dual</b></div></div></header>
+<main>
+  <h1>Una plataforma, varios módulos</h1>
+  <p class="l">Esta es una copia de demostración de la plataforma real, con datos inventados. Recorré los módulos como lo haría una escuela, un estudiante o el equipo que coordina el programa.</p>
+  <div class="g">
+    <a class="m" href="certificado.html"><span>🎓</span><h2>Mi certificado</h2><p>El estudiante busca su certificado con DNI y apellido, lo ve con frente y dorso y lo descarga en PDF.</p></a>
+    <a class="m" href="validar.html?c=PD26-DEMO-0001"><span>✅</span><h2>Validar un certificado</h2><p>Cualquier persona verifica un certificado con su código o el QR, y ve el alcance del perfil profesional.</p></a>
+    <a class="m" href="saberes.html?c=PD26-DEMO-0001"><span>🧩</span><h2>Saberes complementarios</h2><p>Lo que aprendió cada estudiante en su empresa formadora, según el proyecto de la escuela.</p></a>
+    <a class="m" href="tablero.html"><span>📊</span><h2>Tablero del relevamiento</h2><p>Resultados de la encuesta a directivos, docentes, empresas, estudiantes y familias, con filtros e informe.</p></a>
+  </div>
+  <div class="tip">Para probar el certificado usá <b>DNI 30111222</b> y apellido <b>Gómez</b>, o <b>40222333</b> y <b>Pérez</b>.</div>
+</main>
+<script>window.DEMO={titulo:'Plan Dual',bajada:'Plataforma de un programa de formación en empresas: certificados, validación con QR y tablero de resultados. Entrás directo, sin usuario ni clave.',icono:'demo-icono.png'};</script>
+<script src="demo-acceso.js"></script>
+</body>
+</html>
