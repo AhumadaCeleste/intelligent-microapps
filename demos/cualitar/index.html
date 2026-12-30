@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cualitar · Gestión de consultoría</title>
+<title>Propuesta de gestión para consultoras · Intelligent Microapps</title>
 <meta name="claude:search" content="Microapp de gestión para una consultora de empresas, con la marca Cualitar en azul marino y azul degradado, adaptable a cada cliente. Tiene un tablero con indicadores, clientes, proyectos y capacitaciones, tareas en un tablero kanban, un ciclo de mejora continua PDCA con indicadores y una agenda de sesiones. Funciona como un CRM liviano o gestor de proyectos para consultoras, con datos de muestra inventados y sin usuario ni clave.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -451,7 +451,7 @@ function render() {
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'tablero';
   state.view = v;
   document.querySelectorAll('#nav a').forEach(a => a.setAttribute('aria-current', a.hash === '#' + v ? 'page' : 'false'));
-  main.innerHTML = V[v]() + `<footer class="foot">Microapp hecha por Intelligent Microapps para Cualitar. Se adecua a los requerimientos de cada cliente. Los datos son inventados y se guardan solo en este navegador.</footer>`;
+  main.innerHTML = V[v]() + `<footer class="foot">Propuesta de ejemplo de Intelligent Microapps para consultoras. Se adecua a los requerimientos de cada cliente. Los datos son inventados y se guardan solo en este navegador.</footer>`;
 }
 addEventListener('hashchange', () => { render(); main.scrollTop = 0; scrollTo(0, 0); });
 
