@@ -50,12 +50,14 @@ $('links').addEventListener('click', e => { if (e.target.tagName === 'A') $('lin
 /* módulos de una plataforma */
 
 /* ---------- MIS APPS ---------- */
-const IMG = {plandual:'assets/apps/plan-dual.png', panelim:'assets/apps/panel-im.png', red:'assets/apps/red-inclusion.png', gestion:'assets/apps/dgetyfp.png', flip:'assets/apps/flip-propup.png', cualitar:'assets/apps/cualitar.png'};
+const IMG = {miplata:'mi-plata/icon-192.png', plandual:'assets/apps/plan-dual.png', panelim:'assets/apps/panel-im.png', red:'assets/apps/red-inclusion.png', gestion:'assets/apps/dgetyfp.png', flip:'assets/apps/flip-propup.png', cualitar:'assets/apps/cualitar.png'};
 const enClaude = /claude|anthropic/i.test(location.hostname);
 const esWeb = u => /^https?:/.test(u || '');
 const appUrl = a => !a.u ? '' : esWeb(a.u) ? a.u : (enClaude && (S.appsClaude || {})[a.k]) || a.u;
 const demoUrl = a => a.d ? (enClaude && (S.appsClaude || {})[a.k]) || a.d : '';
 const apps = [
+  // regalo: app gratuita y de uso real, abierta a cualquiera (no es una demo)
+  {k:'miplata', regalo:true, u:'mi-plata/', t:'Mi plata', w:'App gratuita · presupuesto personal', p:'Un obsequio para quien la necesite: una app para ordenar la plata del mes, pensada para quienes se van a vivir solos. Es para usar de verdad, con tus propios números.', l:['Cuánto podés gastar por día, con los gastos fijos y el ahorro ya apartados', '“¿Puedo comprarlo?”: te dice si te alcanza, al contado o en cuotas', 'Lista para la mudanza y guía para empezar a invertir'], b:['Gratis', 'Sin registro', 'Tus datos quedan en tu navegador']},
   {k:'cualitar', u:'demos/cualitar/index.html', t:'Gestión para consultoras', w:'Propuesta de ejemplo · consultoría de empresas', l:['Clientes y proyectos con su avance', 'Tareas del equipo y agenda', 'Registro de mejora continua'], b:['Propuesta', 'Datos de muestra']},
   {k:'flip', u:'demos/flip-propup/index.html', t:'Flip PropUp', w:'Inversión inmobiliaria · uso privado', l:['Robot que revisa avisos todos los días', 'Historial de precios de cada propiedad', 'Resumen diario por mail'], b:['Automatización']},
   {k:'plandual', u:'https://plandual.github.io/plandual/', d:'demos/plan-dual/index.html', dt:'Probar certificados y tablero', t:'Plan Dual', w:'Plataforma · educación y empresas', l:['Adhesión de escuelas y relevamiento con tablero', 'Confirmación de asistencia y acreditación a jornadas', 'Certificados que se validan con DNI y apellido', 'Muro de experiencias y panel de administración'], b:['Plataforma', 'Panel con acceso']},
@@ -63,10 +65,10 @@ const apps = [
   {k:'red', u:'demos/red-inclusion/index.html', t:'Red Inclusión', w:'Educación · equipo de inclusión', l:['Sondeos de estilos de aprendizaje', 'Comunidad de inquietudes y soluciones', 'Novedades con moderación, funciona sin conexión'], b:['Sin conexión']},
   {k:'gestion', u:'demos/gestion/index.html', t:'Gestión de equipo', w:'Organización pública · equipo de trabajo', l:['Agenda compartida y tablero de tareas', 'Actas de las reuniones semanales', 'Archivos y equipo en un mismo lugar'], b:['Sistema interno', 'Acceso solo del equipo']}
 ];
-$('appgrid').innerHTML = apps.map(a => `<div class="tile"><div class="apphead">${IMG[a.k] ? `<img src="${IMG[a.k]}" alt="Ícono de ${a.t}" width="64" height="64">` : `<span class="gen"><svg viewBox="0 0 24 24">${icons.box}</svg></span>`}<div><h3>${a.t}</h3><span class="who">${a.w}</span></div></div>
-  <div class="badges">${a.b.map(x => `<span class="badge">${x}</span>`).join('')}</div><ul>${a.l.map(x => `<li>${x}</li>`).join('')}</ul>
-  <p class="adapt">Se adapta a los requerimientos de cada cliente.</p>
-  <div class="appbtns">${appUrl(a) ? `<a class="btn sm" href="${appUrl(a)}" target="_blank" rel="noopener">Entrar a la app</a>` : `<a class="btn ghost sm" href="#contacto">Pedir una demostración</a>`}${demoUrl(a) ? `<a class="btn ghost sm" href="${demoUrl(a)}" target="_blank" rel="noopener">${a.dt}</a>` : ''}</div></div>`).join('');
+$('appgrid').innerHTML = apps.map(a => `<div class="tile${a.regalo ? ' regalo' : ''}"><div class="apphead">${IMG[a.k] ? `<img src="${IMG[a.k]}" alt="Ícono de ${a.t}" width="64" height="64">` : `<span class="gen"><svg viewBox="0 0 24 24">${icons.box}</svg></span>`}<div><h3>${a.t}</h3><span class="who">${a.w}</span></div></div>
+  <div class="badges">${a.b.map(x => `<span class="badge">${x}</span>`).join('')}</div>${a.p ? `<p>${a.p}</p>` : ''}<ul>${a.l.map(x => `<li>${x}</li>`).join('')}</ul>
+  ${a.regalo ? '' : '<p class="adapt">Se adapta a los requerimientos de cada cliente.</p>'}
+  <div class="appbtns">${appUrl(a) ? `<a class="btn sm" href="${appUrl(a)}" target="_blank" rel="noopener">${a.regalo ? 'Usarla gratis' : 'Entrar a la app'}</a>` : `<a class="btn ghost sm" href="#contacto">Pedir una demostración</a>`}${demoUrl(a) ? `<a class="btn ghost sm" href="${demoUrl(a)}" target="_blank" rel="noopener">${a.dt}</a>` : ''}</div></div>`).join('');
 
 /* ---------- DIAGNÓSTICO ---------- */
 const quiz = [

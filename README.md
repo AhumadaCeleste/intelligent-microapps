@@ -11,6 +11,7 @@ Sitio de presentación de la consultora: video, qué son las microapps, apps par
 | `app.js` | Demos, diagnóstico, calculadora y contacto |
 | `config.js` | **Lo único que hace falta editar**: video y datos de contacto |
 | `assets/` | Logo, ícono y logos de las apps |
+| `mi-plata/` | Mi plata: app gratuita y de uso real, abierta a cualquiera (no es una demo) |
 | `demos/` | Copias de prueba de las apps, con datos inventados y entrada directa |
 | `video/` | Video sin sonido que arranca solo, portada y guion |
 

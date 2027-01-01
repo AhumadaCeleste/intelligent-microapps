@@ -327,3 +327,8 @@ a.vsonido{bottom:16px}
 .instalar-ios[hidden]{display:none}
 .instalar-ios p{margin:0}
 @media(max-width:900px){.navshare{justify-content:center}}
+
+/* ---------- app de regalo ---------- */
+.apps .regalo{grid-column:1/-1;border-color:#ffd02e;background:linear-gradient(135deg,rgba(255,208,46,.14),rgba(255,208,46,.03) 60%),var(--card)}
+.regalo p{max-width:75ch}
+.regalo .badge:first-child{background:#ffd02e;color:#2b1230}

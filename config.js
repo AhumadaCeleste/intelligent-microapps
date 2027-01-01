@@ -14,6 +14,7 @@ window.SITE = {
   registro: "",
   // Enlaces a las copias de demostración cuando el sitio se ve como página de Claude
   appsClaude: {
+    miplata: "https://ahumadaceleste.github.io/intelligent-microapps/mi-plata/",
     plandual: "https://claude.ai/artifact/VXgYWnGUKk5kRG9AZAD5oQ",
     panelim: "https://claude.ai/artifact/7GSMcCnevagf82kiBbkQbU",
     red: "https://claude.ai/artifact/DAbWXF1kDUUq8NRDZUpbXD",
